@@ -4,3 +4,12 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Exclude old frontend backup
+/genie-vanilla-backup/
+
+# Temporary inspection file
+/dish-changes.txt
+
+.env.*
+!.env.example

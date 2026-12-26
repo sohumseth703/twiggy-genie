@@ -8,13 +8,16 @@ const router = Router();
 router.get("/search", (req, res) => {
   const city = req.query.city?.toString().trim().toLowerCase();
   const diet = req.query.diet?.toString().trim().toLowerCase();
-  const maxPrice = Number(req.query.maxPrice);
+  const minSpice = Number(req.query.minSpice);
   const maxSpice = Number(req.query.maxSpice);
-  const excludeAllergens = req.query.excludeAllergens
-    ?.toString()
-    .split(",")
-    .map((item) => item.trim().toLowerCase())
-    .filter(Boolean) ?? [];
+  const maxPrice = Number(req.query.maxPrice);
+
+  const excludeAllergens =
+    req.query.excludeAllergens
+      ?.toString()
+      .split(",")
+      .map((item) => item.trim().toLowerCase())
+      .filter(Boolean) ?? [];
 
   let results = dishes;
 
@@ -33,21 +36,27 @@ router.get("/search", (req, res) => {
 
   // Filter by diet
   if (diet === "veg") {
-  results = results.filter((dish) => dish.veg_type === "veg");
-} else if (diet === "jain") {
-  results = results.filter(
-    (dish) => dish.veg_type === "veg" && dish.jain_friendly
-  );
-} else if (diet === "nonveg") {
-  results = results.filter((dish) => dish.veg_type === "nonveg");
-} else if (diet === "eggetarian") {
-  results = results.filter(
-    (dish) => dish.veg_type === "veg" || dish.veg_type === "egg"
-  );
-}
+    results = results.filter((dish) => dish.veg_type === "veg");
+  } else if (diet === "jain") {
+    results = results.filter(
+      (dish) => dish.veg_type === "veg" && dish.jain_friendly
+    );
+  } else if (diet === "nonveg") {
+    results = results.filter((dish) => dish.veg_type === "nonveg");
+  } else if (diet === "eggetarian") {
+    results = results.filter(
+      (dish) => dish.veg_type === "veg" || dish.veg_type === "egg"
+    );
+  }
+
   // Filter by maximum price
   if (req.query.maxPrice !== undefined && Number.isFinite(maxPrice)) {
     results = results.filter((dish) => dish.price <= maxPrice);
+  }
+
+  // Filter by minimum spice level
+  if (req.query.minSpice !== undefined && Number.isFinite(minSpice)) {
+    results = results.filter((dish) => dish.spice_level >= minSpice);
   }
 
   // Filter by maximum spice level
@@ -72,10 +81,11 @@ router.get("/search", (req, res) => {
       city: city || null,
       diet: diet || null,
       maxPrice: req.query.maxPrice ?? null,
+      minSpice: req.query.minSpice ?? null,
       maxSpice: req.query.maxSpice ?? null,
-      excludeAllergens
+      excludeAllergens,
     },
-    data: results
+    data: results,
   });
 });
 
