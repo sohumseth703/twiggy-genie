@@ -1,3 +1,4 @@
+
 # Twiggy Genie — System Architecture
 
 ## 1. Overview
@@ -113,6 +114,10 @@ The endpoint is mounted at:
 
 `POST /mcp`
 
+Production MCP endpoint:
+
+`https://twiggy-genie-ke80.onrender.com/mcp`
+
 It uses authenticated HTTP requests and Streamable HTTP transport.
 
 ### Available MCP Tools
@@ -185,6 +190,8 @@ The frontend communicates with the backend through `/api` routes using HTTP requ
 
 During local development, Vite proxies `/api` requests to the backend at `http://localhost:3000`.
 
+In production, Vercel rewrites `/api` requests to the deployed Render backend.
+
 ## 9. Order Status Simulation
 
 The backend includes an order status simulator.
@@ -195,17 +202,27 @@ Cancellation is restricted once an order reaches an ineligible stage.
 
 ## 10. Deployment Architecture
 
-The intended deployment separates the frontend and backend:
+The application is publicly deployed with a separate frontend and backend:
 
 - Frontend: Vercel.
 - Backend: Render.
 - Runtime dataset: JSON files included with the backend deployment.
 
-The frontend must communicate with the deployed backend URL rather than relying on the local development proxy.
+### Production URLs
 
-The deployed backend must expose the health-check endpoint and authenticated MCP endpoint.
+| Component | URL |
+|---|---|
+| Frontend | https://twiggy-genie-accio-round2-2026.vercel.app/ |
+| Backend | https://twiggy-genie-ke80.onrender.com |
+| Health Check | https://twiggy-genie-ke80.onrender.com/health |
+| MCP Endpoint | https://twiggy-genie-ke80.onrender.com/mcp |
+| GitHub Repository | https://github.com/sohumseth703/twiggy-genie |
 
-Actual production URLs and environment configuration will be documented after deployment and verification.
+The frontend communicates with the deployed backend through the configured Vercel API rewrite.
+
+The deployed backend exposes the health-check endpoint and authenticated MCP endpoint.
+
+Note: The Render free-tier backend may take some time to wake up after a period of inactivity.
 
 ## 11. Local Development
 
@@ -267,4 +284,5 @@ Potential future improvements include:
 ---
 
 **Project:** Twiggy Genie  
-**Purpose:** AI-powered food ordering through web and MCP interfaces.
+**Purpose:** AI-powered food ordering through web and MCP interfaces.  
+**Status:** Implemented, deployed, and live-tested.

@@ -1,3 +1,4 @@
+
 # Twiggy Genie — AI-Powered Food Ordering over MCP
 
 Twiggy Genie is an AI-powered food ordering platform that allows users to discover restaurants, search dishes, manage carts, place orders, and track order status through a web-based AI assistant and Model Context Protocol (MCP) tools.
@@ -27,7 +28,11 @@ The MCP server exposes eight tools:
 7. `track_order`
 8. `cancel_order`
 
-The MCP endpoint is available at `/mcp` and uses authenticated HTTP requests.
+The MCP endpoint is available at `/mcp` and uses authenticated HTTP requests with Streamable HTTP transport.
+
+Production MCP endpoint:
+
+`https://twiggy-genie-ke80.onrender.com/mcp`
 
 ### Genie Web Application
 - Conversational food search interface.
@@ -90,7 +95,7 @@ twiggy-genie/
 Clone the repository:
 
 ```bash
-git clone YOUR_PUBLIC_GITHUB_REPOSITORY_URL
+git clone https://github.com/sohumseth703/twiggy-genie.git
 cd twiggy-genie
 ```
 
@@ -160,6 +165,10 @@ The MCP endpoint is:
 
 `POST /mcp`
 
+Production endpoint:
+
+`https://twiggy-genie-ke80.onrender.com/mcp`
+
 Requests require a valid Bearer authentication token.
 
 The server exposes tools for restaurant discovery, menu retrieval, cart management, order preview, order placement, order tracking, and cancellation.
@@ -183,9 +192,32 @@ The project uses restaurant, dish, and intent datasets included in the repositor
 
 The application loads its runtime restaurant and dish data from the `data/` directory.
 
+The deployed dataset was verified to contain:
+- 120 restaurants.
+- 3,000 dishes.
+- 111 open restaurants.
+
 ## Project Status
 
-The commerce backend, MCP tools, and Genie frontend have been implemented and locally tested. Public deployment and live environment verification are part of the final release process.
+The commerce backend, MCP tools, and Genie frontend have been implemented, deployed, and tested.
+
+The frontend is publicly deployed on Vercel, and the backend and MCP server are deployed on Render.
+
+Live verification has been completed for:
+- Backend health and dataset summary.
+- Frontend registration and login.
+- Restaurant search and menu retrieval.
+- Cart addition and retrieval.
+- Order preview and order placement.
+- Order tracking.
+- MCP initialization and tool discovery.
+- Registration of all eight MCP tools.
+
+Cancellation restrictions have also been verified through local testing.
+
+**Live Application:** https://twiggy-genie-accio-round2-2026.vercel.app/
+
+**GitHub Repository:** https://github.com/sohumseth703/twiggy-genie
 
 ## License
 
